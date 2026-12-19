@@ -1,0 +1,16 @@
+[Unit]
+Description=NetPulse UXI Central Server (FastAPI + SQLite WAL)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/netpulse
+Environment=NETPULSE_DATA_DIR=/opt/netpulse/data
+Environment=PYTHONPATH=/opt/netpulse
+ExecStart=/opt/netpulse/.venv/bin/uvicorn netpulse.server.app:app --host 0.0.0.0 --port 8447 --log-level warning
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=NetPulse UXI Edge Probe Agent (Wired + Wireless + Air + Discovery)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/netpulse
+Environment=PYTHONPATH=/opt/netpulse
+Environment=NETPULSE_SERVER=https://127.0.0.1:8447
+Environment=NETPULSE_PROBE_ID=edge-node-01
+ExecStart=/usr/bin/python3 -m netpulse.agent.runner
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>体验洞察 · NetPulse UXI × AI Ops</title>
+  <link rel="stylesheet" href="/static/styles.css?v=2.1" />
+  <script src="/static/echarts.min.js" defer></script>
+  <script src="/static/app.js?v=2.1" defer></script>
+</head>
+<body>
+  <div class="shell" id="appShell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-logo">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div>
+          <div class="sb-title">NetPulse UXI</div>
+          <div class="sb-sub">体验洞察 · AI 运维</div>
+        </div>
+      </div>
+
+      <div class="sb-nav" id="navMenu">
+        <div class="sb-group">体验洞察</div>
+        <button class="nav-item active" data-tab="overview">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>体验总览</span>
+        </button>
+        <button class="nav-item" data-tab="history">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>历史回溯</span>
+        </button>
+
+        <div class="sb-group">协议排障</div>
+        <button class="nav-item" data-tab="wireless">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+          <span>无线与空口</span>
+        </button>
+        <button class="nav-item" data-tab="wired">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          <span>有线与发现</span>
+        </button>
+        <button class="nav-item" data-tab="pcap">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>PCAP 抓包</span>
+        </button>
+
+        <div class="sb-group">优化与 AI</div>
+        <button class="nav-item" data-tab="optimize">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          <span>A/B 调优验证</span>
+        </button>
+        <button class="nav-item" data-tab="aiops">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 0 8h-2v2a4 4 0 0 1-8 0v-2H6a4 4 0 0 1 0-8h2V6a4 4 0 0 1 4-4z"/></svg>
+          <span>AI 运维工作台</span>
+        </button>
+
+        <div class="sb-group">系统</div>
+        <button class="nav-item" data-tab="settings">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>配置与探针</span>
+        </button>
+      </div>
+
+      <div class="sb-footer">
+        <div class="sb-group" style="margin-top:0">分布式探针节点</div>
+        <div id="sbProbes" class="sb-probes"></div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="tb-left">
+          <h1 id="pageTitle" class="page-title">体验总览</h1>
+          <span id="sseStatus" class="status-chip chip-ok"><i class="dot"></i>实时同步</span>
+          <span id="dbBadge" class="status-chip chip-neutral">DB -- MB</span>
+        </div>
+        <div class="tb-right">
+          <select id="probeSelect" class="select"></select>
+          <button class="btn btn-soft" onclick="triggerCmd('probe_now')">立即探测</button>
+          <button class="btn btn-ai" id="openAiBtn">✨ AI 运维助手</button>
+          <button class="btn btn-icon" id="themeBtn" title="切换浅色/深色主题">☾</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- TAB 1: OVERVIEW -->
+        <section id="tab-overview" class="panel active">
+          <!-- Hero Row: Gauge + 5-Layer Funnel -->
+          <div class="grid-hero">
+            <div class="card gauge-card">
+              <div class="card-hd">
+                <span class="card-title">UXI 综合体验评分</span>
+                <span id="ovProbeTag" class="badge badge-blue">--</span>
+              </div>
+              <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 140 140">
+                  <circle class="gauge-bg" cx="70" cy="70" r="56" />
+                  <circle class="gauge-fg" id="gaugeArc" cx="70" cy="70" r="56" stroke-dasharray="351.86" stroke-dashoffset="351.86" />
+                </svg>
+                <div class="gauge-center">
+                  <div class="gauge-num" id="ovScore">--</div>
+                  <div class="gauge-sub" id="ovGrade">等待采样</div>
+                </div>
+              </div>
+              <div class="gauge-foot" id="ovUpdated">最后更新: --</div>
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" onclick="triggerCmd('onboarding_now')">入网测试</button>
+                <button class="btn btn-soft btn-sm" onclick="triggerCmd('air_now')">空口采样</button>
+                <button class="btn btn-soft btn-sm" onclick="triggerCmd('discovery_now')">邻居发现</button>
+              </div>
+            </div>
+
+            <div class="card funnel-card">
+              <div class="card-hd">
+                <div>
+                  <span class="card-title">OLAV 5 层融合诊断漏斗 &amp; 根因定界</span>
+                  <div class="card-desc" id="rcaHeadline">正在汇总有线、无线、空口与多探针数据...</div>
+                </div>
+                <span id="rcaSevBadge" class="badge badge-ok">正常</span>
+              </div>
+              <div class="funnel-grid" id="funnelGrid"></div>
+              <div class="cross-bar" id="crossChecksBar"></div>
+            </div>
+          </div>
+
+          <!-- Multi-Probe Linkage Strip -->
+          <div class="card">
+            <div class="card-hd">
+              <span class="card-title">分布式多探针实时联动矩阵（主机 + 树莓派）</span>
+              <span class="card-desc">点击任意节点切换全局视角，自动交叉比对局部故障与全网故障</span>
+            </div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead>
+                  <tr><th>探针节点</th><th>状态</th><th>综合分</th><th>有线网关 RTT</th><th>有线双工</th><th>无线 SSID / RSSI</th><th>无线网关 RTT</th><th>外网丢包</th><th>VoIP MOS</th></tr>
+                </thead>
+                <tbody id="peerMatrixBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Wired vs Wireless Side-by-Side -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">有线路径全栈探测 (Wired)</span>
+                <span id="wiredPill" class="badge badge-neutral">--</span>
+              </div>
+              <div id="wiredKv" class="metric-grid"></div>
+            </div>
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">无线路径与射频质量 (Wireless)</span>
+                <span id="wifiPill" class="badge badge-neutral">--</span>
+              </div>
+              <div id="wifiKv" class="metric-grid"></div>
+            </div>
+          </div>
+
+          <!-- E1..E8 Findings + Onboarding Waterfall -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">代码规则实测证据链 (E1–E8)</span>
+                <button class="btn btn-soft btn-sm" onclick="openAiWithPrompt('请基于 E1-E8 证据链给出根因解释与最小改动修复步骤')">AI 解读</button>
+              </div>
+              <div id="findingsList" class="findings-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">最近真实客户端入网瀑布 (Aruba UXI)</span>
+                <span id="onbPill" class="badge badge-neutral">--</span>
+              </div>
+              <div id="onbWaterfall" class="wf-list"></div>
+              <div class="divider"></div>
+              <div class="card-title" style="margin-bottom:8px">最小改动修复建议</div>
+              <ul id="rcaRecList" class="rec-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: HISTORY REPLAY -->
+        <section id="tab-history" class="panel">
+          <div class="card">
+            <div class="card-hd">
+              <div class="seg-group" id="rangeGroup">
+                <button class="seg" data-range="900">15 分钟</button>
+                <button class="seg active" data-range="3600">1 小时</button>
+                <button class="seg" data-range="21600">6 小时</button>
+                <button class="seg" data-range="86400">24 小时</button>
+                <button class="seg" data-range="604800">7 天 (1m)</button>
+                <button class="seg" data-range="2592000">30 天 (1h)</button>
+              </div>
+              <span id="histResPill" class="badge badge-blue">精度: raw</span>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="card"><div class="card-title">有线 vs 无线网关时延趋势 (ms)</div><div id="chartRtt" class="chart"></div></div>
+            <div class="card"><div class="card-title">UXI 综合体验评分趋势</div><div id="chartScore" class="chart"></div></div>
+            <div class="card"><div class="card-title">无线 RSSI (dBm) 与空口占用/重传 (%)</div><div id="chartRf" class="chart"></div></div>
+            <div class="card"><div class="card-title">DNS 解析耗时与 Bufferbloat 队列膨胀 (ms)</div><div id="chartApp" class="chart"></div></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: WIRELESS & AIRSPACE -->
+        <section id="tab-wireless" class="panel">
+          <div class="card">
+            <div class="card-hd">
+              <span class="card-title">多 SSID 真实客户端入网周期历史</span>
+              <button class="btn btn-primary btn-sm" onclick="triggerCmd('onboarding_now')">立即触发入网周期</button>
+            </div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>时间</th><th>SSID</th><th>BSSID / 信道</th><th>结果</th><th>Scan</th><th>802.11认证</th><th>DHCP</th><th>Portal</th><th>DNS</th><th>HTTP</th><th>总耗时</th></tr></thead>
+                <tbody id="onbTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd">
+              <span class="card-title">空口 802.11 协议解码全景 (mon0 · WLAN-Pi / AirWatch)</span>
+              <div id="airChips" class="btn-row"></div>
+            </div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>SSID</th><th>BSSID</th><th>信道/频宽</th><th>RSSI</th><th>Wi-Fi 世代</th><th>加密</th><th>802.11 特性</th><th>QBSS 占用 / STA</th></tr></thead>
+                <tbody id="airTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: WIRED & DISCOVERY -->
+        <section id="tab-wired" class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hd"><span class="card-title">有线物理层与 LLDP 交换机直连信息</span></div>
+              <div id="wiredDetailKv" class="metric-grid"></div>
+            </div>
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">协议与安全异常审计（Rogue AP/DHCP · ARP 欺骗 · 双工）</span>
+                <button class="btn btn-soft btn-sm" onclick="triggerCmd('discovery_now')">重新扫描</button>
+              </div>
+              <div id="anomFullList" class="findings-list"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><span class="card-title">Ragnar 风格 L1–L7 局域网邻居与开放服务清单</span></div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>IP 地址</th><th>MAC 地址</th><th>主机名</th><th>接口</th><th>开放端口与服务</th><th>最近活跃</th></tr></thead>
+                <tbody id="hostsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: PCAP -->
+        <section id="tab-pcap" class="panel">
+          <div class="card">
+            <div class="card-hd">
+              <span class="card-title">自动触发 &amp; 按需 PCAP 抓包与 tshark 协议摘要</span>
+              <div class="btn-row">
+                <button class="btn btn-soft btn-sm" onclick="triggerCmd('pcap_now', {role:'wireless', duration_sec:6})">抓无线 PCAP</button>
+                <button class="btn btn-soft btn-sm" onclick="triggerCmd('pcap_now', {role:'wired', duration_sec:6})">抓有线 PCAP</button>
+                <button class="btn btn-soft btn-sm" onclick="triggerCmd('pcap_now', {role:'monitor', duration_sec:6})">抓空口 mon0</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="tbl">
+                <thead><tr><th>抓包时间</th><th>接口</th><th>触发原因</th><th>帧数 / 大小</th><th>自动协议摘要</th><th>操作</th></tr></thead>
+                <tbody id="pcapTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: BEFORE/AFTER A/B LAB -->
+        <section id="tab-optimize" class="panel">
+          <div class="card">
+            <div class="card-hd"><span class="card-title">wifi-optimizer Before / After 同口径调优验证实验室</span></div>
+            <div class="form-row">
+              <input id="abLabelInput" class="input" placeholder="输入变更说明，例如：修复 eth1 半双工为 Full Duplex 前" />
+              <button class="btn btn-primary" onclick="saveAbSnapshot('before')">保存 Before 基线</button>
+              <button class="btn btn-soft" onclick="saveAbSnapshot('after')">保存 After 验证</button>
+            </div>
+            <div class="form-row" style="margin-top:10px">
+              <select id="abBeforeSel" class="select"></select>
+              <select id="abAfterSel" class="select"></select>
+              <button class="btn btn-primary" onclick="runAbCompare()">生成统计对比报告</button>
+            </div>
+            <div id="abResultBox" style="margin-top:16px"></div>
+          </div>
+        </section>
+
+        <!-- TAB 7: AI OPS WORKBENCH -->
+        <section id="tab-aiops" class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">一键深度排障报告（基于 E1–E8 证据与多探针数据）</span>
+                <button class="btn btn-ai btn-sm" id="btnGenReport" onclick="runAiDiagnose()">✨ 生成深度报告</button>
+              </div>
+              <div id="aiReportOut" class="ai-prose">点击右上角按钮，基于实时全栈证据链生成排障报告。</div>
+            </div>
+            <div class="card">
+              <div class="card-hd"><span class="card-title">历史 AI 研判档案</span></div>
+              <div id="aiHistoryList" class="findings-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 8: SETTINGS -->
+        <section id="tab-settings" class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-hd"><span class="card-title">分布式探针管理 &amp; 新探针一键接入</span></div>
+              <div id="settingsProbes" class="findings-list"></div>
+              <div class="divider"></div>
+              <div class="card-title" style="margin-bottom:6px">树莓派 / Linux 探针接入命令</div>
+              <pre id="enrollCmd" class="code-block"></pre>
+            </div>
+            <div class="card">
+              <div class="card-hd">
+                <span class="card-title">系统参数（多 SSID · LLM 大模型 · 飞书/Webhook）</span>
+                <div class="btn-row">
+                  <button class="btn btn-soft btn-sm" onclick="testAlert()">测试告警</button>
+                  <button class="btn btn-primary btn-sm" onclick="saveConfig()">保存配置</button>
+                </div>
+              </div>
+              <div class="form-stack">
+                <div class="form-row">
+                  <div class="field"><label>探测间隔(s)</label><input id="cfgProbeInt" type="number" class="input" /></div>
+                  <div class="field"><label>入网轮询间隔(s)</label><input id="cfgOnbInt" type="number" class="input" /></div>
+                </div>
+                <div class="field"><label>多 SSID 轮询档案 (JSON)</label><textarea id="cfgSsids" class="textarea" rows="5"></textarea></div>
+                <div class="form-row">
+                  <div class="field"><label>飞书机器人 Webhook</label><input id="cfgFeishu" class="input" placeholder="https://open.feishu.cn/..." /></div>
+                  <div class="field"><label>通用 Webhook</label><input id="cfgWebhook" class="input" placeholder="https://..." /></div>
+                </div>
+                <label class="chk-line"><input type="checkbox" id="cfgAlertEnabled" /> 启用告警自动推送</label>
+                <div class="form-row">
+                  <div class="field"><label>LLM Base URL (OpenAI 兼容)</label><input id="cfgLlmUrl" class="input" /></div>
+                  <div class="field"><label>LLM Model</label><input id="cfgLlmModel" class="input" /></div>
+                </div>
+                <div class="field"><label>LLM API Key</label><input id="cfgLlmKey" type="password" class="input" placeholder="已内置或手动输入 API Key" /></div>
+                <label class="chk-line"><input type="checkbox" id="cfgLlmEnabled" /> 启用大模型流式 AI 运维助手</label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER STREAMING AI OPS COPILOT DRAWER -->
+  <div id="aiDrawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="aiDrawer" class="ai-drawer">
+    <div class="drawer-hd">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="ai-orb"></span>
+        <div>
+          <div style="font-weight:700;font-size:14px">AI 运维助手 · OLAV Copilot</div>
+          <div style="font-size:11px;color:var(--muted)">基于 E1–E8 实测证据链与多探针数据流式研判</div>
+        </div>
+      </div>
+      <button class="btn btn-icon" id="closeAiBtn">✕</button>
+    </div>
+    <div class="drawer-chips">
+      <button class="chip-btn" onclick="sendAiPrompt('请基于当前 E1-E8 证据链全面定界网络根因，并给出最小改动修复步骤')">全面根因定界</button>
+      <button class="chip-btn" onclick="sendAiPrompt('对比主机 172.16.2.26 与树莓派 172.16.2.221 的有线无线体验差异')">双探针交叉对比</button>
+      <button class="chip-btn" onclick="sendAiPrompt('针对 eth1 半双工问题，给出 H3C 交换机和 Linux 侧的排查修复命令')">eth1 半双工修复</button>
+      <button class="chip-btn" onclick="sendAiPrompt('分析当前空口 mon0 信道占用、802.11k/v/r 能力与无线入网瓶颈')">无线空口优化</button>
+    </div>
+    <div id="chatMessages" class="chat-body">
+      <div class="msg msg-ai">你好！我已同步当前探针的 <b>5 层诊断漏斗</b>、<b>E1–E8 代码证据链</b> 以及 <b>多探针实时状态</b>。点击上方快捷问题或直接输入你想排查的问题。</div>
+    </div>
+    <div class="drawer-foot">
+      <input id="chatInput" class="input" placeholder="输入排障问题，如：为什么无线丢包但有线正常？" />
+      <button id="chatSendBtn" class="btn btn-ai">发送</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>

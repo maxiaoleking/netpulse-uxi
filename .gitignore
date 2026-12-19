@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Runtime Data & Captures
+data/
+*.db
+*.db-wal
+*.db-shm
+*.pcap
+*.pcapng
+*.log
+
+# Secrets & Local Config
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
